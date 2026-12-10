@@ -1,0 +1,46 @@
+:root {
+  /* Color Palette — Warm Ivory & Obsidian Luxury */
+  --bg-canvas: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-stone: #f3f1ec;
+  --bg-obsidian: #0c0d10;
+  --bg-charcoal: #15171c;
+
+  /* Text Colors */
+  --ink-primary: #0c0d10;
+  --ink-secondary: #4e525d;
+  --ink-muted: #767a84;
+  --ink-on-dark: #faf9f6;
+  --ink-on-dark-muted: #a6aab5;
+
+  /* Warm Champagne Accent */
+  --accent-champagne: #b89b72;
+  --accent-champagne-hover: #9a7c52;
+  --accent-champagne-soft: rgba(184, 155, 114, 0.14);
+
+  /* Clean Hairline Borders */
+  --border-subtle: rgba(12, 13, 16, 0.08);
+  --border-strong: rgba(12, 13, 16, 0.16);
+  --border-dark: rgba(250, 249, 246, 0.12);
+
+  /* Clean, Readable Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.15rem, 4vw, 2.75rem);
+  --section-py: clamp(3.75rem, 7vw, 6.25rem);
+
+  /* Radius & Soft Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+  --shadow-editorial: 0 20px 50px -16px rgba(12, 13, 16, 0.09);
+
+  /* Smooth Motion */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-base: 320ms var(--ease-luxury);
+}

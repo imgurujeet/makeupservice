@@ -1,123 +1,66 @@
-import { CheckIcon, SparkleIcon } from "../../components/Icons/Icons";
-import { SERVICES_DATA } from "../../data/servicesData";
-import "./Services.css";
+import { ArrowUpRight } from 'lucide-react';
+import SectionHeader from '../../components/SectionHeader/SectionHeader';
+import { SERVICES_LIST } from '../../data/makeupData';
+import './Services.css';
 
-export default function Services({ selectedServices = [], onToggleService, onRequestServices }) {
-  const handleSelectAndScroll = (serviceName) => {
-    if (!selectedServices.includes(serviceName)) {
-      onToggleService(serviceName);
-    }
-    if (onRequestServices) {
-      onRequestServices();
-    }
+export default function Services({ onSelectService }) {
+  const handleSelect = (id) => {
+    if (onSelectService) onSelectService(id);
   };
 
   return (
-    <section id="services" className="services-section">
+    <section id="services" className="section services">
       <div className="container">
-        <div className="services-header">
-          <div>
-            <span className="section-eyebrow">
-              <SparkleIcon size={15} />
-              Curated Beauty Menu
-            </span>
-            <h2 className="section-title">Services Tailored for Every Celebration</h2>
-            <p className="section-subtitle">
-              Select one or multiple services below to pre-fill your appointment request. Every
-              session is fulfilled with sanitized kits, premium products, and attentive care.
-            </p>
-          </div>
+        <SectionHeader
+          eyebrow="Makeup & Crew Packages"
+          title="Tailored looks for brides, events, and wedding hospitality."
+          description="Tap any service below to share your specific details and check availability in Patna."
+        />
 
-          {selectedServices.length > 0 && (
-            <div className="services-selection-pill">
-              <span>
-                <strong>{selectedServices.length}</strong>{" "}
-                {selectedServices.length === 1 ? "service" : "services"} added
-              </span>
-              <a href="#booking" className="btn btn-primary services-pill-btn">
-                Continue to Request
-              </a>
-            </div>
-          )}
-        </div>
-
-        <div className="services-editorial-strip">
-          <div className="services-strip-media">
-            <img
-              src="/images/skincare-ritual.jpg"
-              alt="Luxury skincare oils, jasmine gajra, silk drape, and makeup brushes"
-            />
-          </div>
-          <div className="services-strip-copy">
-            <span className="services-strip-tag">Skin-First Preparation</span>
-            <h3>Calm, unhurried beauty rituals without salon travel</h3>
-            <p>
-              Whether you are preparing at home for an intimate haldi or coordinating a bridal suite
-              across Patna, our team manages timing, staffing, and product curation seamlessly on
-              your behalf.
-            </p>
-          </div>
-          <div className="services-strip-media">
-            <img
-              src="/images/mehendi-festive.jpg"
-              alt="Intricate Indian bridal mehendi with gold bangles and rose petals"
-            />
-          </div>
-        </div>
-
-        <div className="services-grid">
-          {SERVICES_DATA.map((service) => {
-            const isSelected = selectedServices.includes(service.name);
-            return (
-              <article
-                key={service.id}
-                className={`service-card ${isSelected ? "is-selected" : ""}`}
+        <div className="services__grid">
+          {SERVICES_LIST.map((item) => (
+            <article key={item.id} className="services__card">
+              <div
+                className="services__media"
+                onClick={() => handleSelect(item.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') handleSelect(item.id);
+                }}
+                aria-label={`Select ${item.title}`}
               >
-                <div className="service-card-top">
-                  <span className="service-category">{service.category}</span>
-                  <span className="service-duration">{service.durationNote}</span>
-                </div>
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="services__img"
+                  style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+                  loading="lazy"
+                />
+              </div>
 
-                <h3 className="service-name">{service.name}</h3>
-                <p className="service-description">{service.description}</p>
+              <div className="services__body">
+                <span className="services__tag">{item.tag}</span>
+                <h3 className="display-title services__title">{item.title}</h3>
+                <p className="services__desc">{item.description}</p>
 
-                <ul className="service-highlights">
-                  {service.highlights.map((item) => (
-                    <li key={item}>
-                      <CheckIcon size={14} />
-                      <span>{item}</span>
-                    </li>
+                <ul className="services__list">
+                  {item.capabilities.map((cap) => (
+                    <li key={cap}>{cap}</li>
                   ))}
                 </ul>
 
-                <div className="service-card-actions">
-                  <button
-                    type="button"
-                    className={`service-toggle-btn ${isSelected ? "is-active" : ""}`}
-                    onClick={() => onToggleService(service.name)}
-                    aria-pressed={isSelected}
-                  >
-                    {isSelected ? (
-                      <>
-                        <CheckIcon size={15} />
-                        Selected for Request
-                      </>
-                    ) : (
-                      "+ Add to Request"
-                    )}
-                  </button>
-
-                  <a
-                    href="#booking"
-                    className="service-quick-link"
-                    onClick={() => handleSelectAndScroll(service.name)}
-                  >
-                    Request Now
-                  </a>
-                </div>
-              </article>
-            );
-          })}
+                <button
+                  type="button"
+                  className="services__link"
+                  onClick={() => handleSelect(item.id)}
+                >
+                  <span>Book This Package</span>
+                  <ArrowUpRight size={15} strokeWidth={1.75} />
+                </button>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

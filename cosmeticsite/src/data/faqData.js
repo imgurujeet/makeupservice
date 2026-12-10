@@ -1,27 +1,22 @@
-export const FAQ_DATA = [
+export const FAQ_ITEMS = [
   {
-    question: "Is my appointment confirmed immediately when I submit the request?",
+    question: 'Do you provide makeup and wedding crew service all over Patna?',
     answer:
-      "No. Submitting the form sends your preferred date, time, and service requirements to our Patna coordination desk. Our owner personally checks team availability and contacts you via phone or WhatsApp to confirm your appointment.",
+      'Yes. Our makeup artists, reception welcome girls, and service staff travel to homes, hotels, and banquet halls anywhere across Patna.',
   },
   {
-    question: "How are beauty professionals assigned to my booking?",
+    question: 'How early should I book my bridal makeup date?',
     answer:
-      "Once your request is reviewed, the SAJNA team matches and assigns an experienced specialist from our curated in-house roster based on your selected services, occasion, and Patna locality.",
+      'We suggest booking 2 to 6 months ahead of your wedding date—especially during peak wedding season—so we can reserve your preferred artist and schedule.',
   },
   {
-    question: "Can I request services for multiple family members or bridesmaids together?",
+    question: 'Can I book reception girls and male/female waiters along with makeup?',
     answer:
-      "Yes. In Step 1 of the booking request form, simply enter the total number of people receiving services and select all required treatments. Our team will plan the staffing accordingly before confirming.",
+      'Yes. You can book uniformed reception welcome girls and trained male & female service staff for your wedding separately or together with your bridal package.',
   },
   {
-    question: "Do you travel to hotels or wedding venues across Patna?",
+    question: 'Do you offer both HD and Airbrush bridal makeup?',
     answer:
-      "Yes. You can choose either 'At my home' or 'At another requested location' (such as a banquet hall, hotel room, or relative's residence) and provide the locality and full address.",
-  },
-  {
-    question: "What if my preferred time slot needs adjustment?",
-    answer:
-      "You can include an optional alternative preferred time in Step 2. When our team reaches out to confirm your request, we work with you to finalize the smoothest schedule.",
+      'Yes, both HD and Airbrush options are available. During your consultation, our artist will check your skin type and recommend the finish that suits you best.',
   },
 ];

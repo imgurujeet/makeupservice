@@ -1,0 +1,33 @@
+.ambient-motion {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-motion__svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ambient-motion__glow {
+  animation: pulseSoft 8s ease-in-out infinite;
+  transform-origin: 920px 220px;
+}
+
+.ambient-motion__orbit {
+  animation: floatSlow 12s ease-in-out infinite;
+  transform-origin: 940px 260px;
+}
+
+.ambient-motion__petal {
+  animation: floatSlow 10s ease-in-out infinite reverse;
+  transform-origin: 215px 600px;
+}
+
+.ambient-motion__spark {
+  animation: pulseSoft 4.5s ease-in-out infinite;
+  transform-origin: 660px 128px;
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sajna-atelier.example/sitemap.xml
+

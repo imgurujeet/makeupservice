@@ -1,0 +1,34 @@
+.section-header {
+  max-width: 44rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.section-header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-header--center .eyebrow {
+  justify-content: center;
+}
+
+.section-header__title {
+  margin-top: 0.85rem;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  color: var(--ink-primary);
+}
+
+.section-header__desc {
+  margin: 0.95rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.section-header--dark .section-header__title {
+  color: var(--ink-on-dark);
+}
+
+.section-header--dark .section-header__desc {
+  color: var(--ink-on-dark-muted);
+}

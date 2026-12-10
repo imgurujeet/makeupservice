@@ -2,22 +2,84 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sajna Patna | Bridal Makeup &amp; Wedding Hospitality Across Patna</title>
     <meta
       name="description"
-      content="SAJNA — Bespoke bridal, party, mehendi, and occasion beauty appointment requests delivered across Patna."
+      content="Sajna Patna offers timeless bridal makeup, Haldi &amp; Sangeet glam, party looks, and trained wedding reception &amp; service staff at your home or venue anywhere in Patna."
     />
-    <title>SAJNA | Bespoke Bridal &amp; Occasion Beauty in Patna</title>
+    <meta
+      name="keywords"
+      content="Bridal Makeup Artist Patna, Wedding Makeup Patna, Party Makeup at Home Patna, Wedding Reception Staff Patna, Sajna Patna"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#FAF9F6" />
+    <link rel="canonical" href="https://sajna-patna.example/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sajna Patna" />
+    <meta property="og:title" content="Sajna Patna | Bridal Makeup &amp; Wedding Hospitality" />
+    <meta
+      property="og:description"
+      content="Timeless bridal makeup, party looks, and poised wedding hospitality anywhere in Patna."
+    />
+    <meta property="og:image" content="/images/hero-bridal.jpg" />
+    <meta property="og:url" content="https://sajna-patna.example/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sajna Patna | Bridal Makeup in Patna" />
+    <meta
+      name="twitter:description"
+      content="Timeless bridal makeup &amp; wedding hospitality anywhere in Patna."
+    />
+    <meta name="twitter:image" content="/images/hero-bridal.jpg" />
+
+    <!-- Clean, Readable Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BeautySalon",
+            "name": "Sajna Patna",
+            "url": "https://sajna-patna.example/",
+            "description": "Timeless bridal makeup, party glam, and wedding hospitality staff serving all of Patna, Bihar.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Patna",
+              "addressRegion": "Bihar",
+              "addressCountry": "IN"
+            },
+            "areaServed": "Patna, Bihar",
+            "priceRange": "₹₹₹"
+          },
+          {
+            "@type": "Service",
+            "serviceType": "Bridal Makeup & Wedding Hospitality in Patna",
+            "provider": {
+              "@type": "BeautySalon",
+              "name": "Sajna Patna"
+            },
+            "areaServed": "Patna, Bihar"
+          }
+        ]
+      }
+    </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

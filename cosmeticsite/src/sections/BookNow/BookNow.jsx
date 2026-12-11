@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { submitBookingRequest } from '../../services/bookingService';
 import './BookNow.css';
 
@@ -54,17 +54,34 @@ export default function BookNow() {
         <div className="book-now__info">
           <span className="eyebrow">General Enquiry</span>
           <h2 id="book-heading" className="display-title book-now__title">
-            Have a question or custom wedding plan?
+            Planning a wedding or{' '}
+            <span className="book-now__title-accent">custom celebration?</span>
           </h2>
           <p className="book-now__desc">
-            Send us a general enquiry for custom multi-day wedding combos, bridal trials,
-            or group bookings anywhere in Patna.
+            Share your dates or questions for multi-day bridal combos, trial sessions,
+            family makeup, or wedding reception &amp; hospitality crew across Patna.
           </p>
 
-          <div className="book-now__assurance">
-            <Sparkles size={15} strokeWidth={1.6} />
-            <span>Serving homes, hotels &amp; banquet halls across Patna.</span>
-          </div>
+          <ul className="book-now__highlights">
+            <li>
+              <MapPin size={16} strokeWidth={1.6} aria-hidden="true" />
+              <span>On-location visits across all homes, hotels &amp; halls in Patna</span>
+            </li>
+            <li>
+              <Clock size={16} strokeWidth={1.6} aria-hidden="true" />
+              <span>Personal callback &amp; availability check within 24 hours</span>
+            </li>
+            <li>
+              <Phone size={16} strokeWidth={1.6} aria-hidden="true" />
+              <a href="https://wa.me/918228946317" target="_blank" rel="noreferrer">
+                Direct WhatsApp: +91 82289 46317
+              </a>
+            </li>
+            <li>
+              <Mail size={16} strokeWidth={1.6} aria-hidden="true" />
+              <a href="mailto:hello@sajna.com">hello@sajna.com</a>
+            </li>
+          </ul>
         </div>
 
         <div className="book-now__card">
@@ -115,13 +132,13 @@ export default function BookNow() {
               </div>
 
               <label className="book-now__field">
-                <span>Event Date &amp; Area in Patna (Optional)</span>
+                <span>Event Date &amp; Venue Area (Optional)</span>
                 <input
                   type="text"
                   name="eventDateCity"
                   value={form.eventDateCity}
                   onChange={handleChange}
-                  placeholder="24 Nov 2026 · Patna"
+                  placeholder="24 Nov 2026 · Boring Road, Patna"
                 />
               </label>
 
@@ -132,7 +149,7 @@ export default function BookNow() {
                   rows={3}
                   value={form.notes}
                   onChange={handleChange}
-                  placeholder="Ask us about bridal packages, trials, family makeup, or reception crew..."
+                  placeholder="Tell us about your bridal look, number of family members, or wedding crew..."
                   required
                 />
               </label>
@@ -145,7 +162,7 @@ export default function BookNow() {
 
               <button type="submit" className="book-now__submit" disabled={submitting}>
                 <span>{submitting ? 'Sending...' : 'Send General Enquiry'}</span>
-                <ArrowUpRight size={16} strokeWidth={1.75} />
+                <ArrowUpRight size={16} strokeWidth={1.85} />
               </button>
             </form>
           )}

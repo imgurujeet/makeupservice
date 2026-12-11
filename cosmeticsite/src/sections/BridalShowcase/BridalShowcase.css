@@ -5,12 +5,12 @@
 
 .bridal-showcase__stage {
   position: relative;
-  height: 360px;
+  height: 500px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg-obsidian);
   color: var(--ink-on-dark);
-  border: 1px solid rgba(230, 204, 165, 0.22);
+  border: 1px solid rgba(230, 204, 165, 0.28);
   display: flex;
   align-items: flex-end;
   box-shadow: var(--shadow-editorial);
@@ -23,67 +23,73 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  transition: transform 320ms var(--ease-luxury);
 }
 
 .bridal-showcase__scrim {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 4;
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(12, 13, 16, 0.08) 0%,
-    rgba(12, 13, 16, 0.35) 52%,
-    rgba(12, 13, 16, 0.9) 100%
+    rgba(12, 13, 16, 0) 0%,
+    rgba(12, 13, 16, 0.12) 54%,
+    rgba(12, 13, 16, 0.56) 78%,
+    rgba(12, 13, 16, 0.80) 100%
   );
 }
 
+/* Bold 3D Statement Typography Behind Subject */
 .bridal-showcase__depth-word {
   position: absolute;
-  top: 10%;
+  top: 8.5%;
   left: 50%;
-  transform: translateX(-50%);
   z-index: 1;
   font-family: var(--font-display);
-  font-size: clamp(4.75rem, 24vw, 10.5rem);
+  font-size: clamp(2.85rem, 13.5vw, 4.75rem);
   font-weight: 700;
   letter-spacing: 0.08em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(230, 204, 165, 0.28);
+  line-height: 0.95;
+  color: rgba(230, 204, 165, 0.14);
+  -webkit-text-stroke: 1px rgba(230, 204, 165, 0.38);
   pointer-events: none;
   user-select: none;
+  white-space: nowrap;
+  transition: transform 240ms var(--ease-luxury), opacity 240ms ease;
 }
 
-/* Cutout Subject Framed Cleanly Inside Thin Stage */
+/* Phone-First Larger Cutout Model Extending Smoothly Into Bottom Scrim */
 .bridal-showcase__model-wrap {
   position: absolute;
-  top: 0.5rem;
   bottom: 0;
-  right: -4%;
-  width: 92%;
+  left: 0;
+  right: 0;
+  height: 455px;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: flex-end;
   z-index: 2;
   pointer-events: none;
+  transform-origin: bottom center;
+  transition: transform 220ms var(--ease-luxury), opacity 220ms ease;
 }
 
 .bridal-showcase__outline,
 .bridal-showcase__model {
   height: 100%;
   width: auto;
-  max-width: 100%;
+  max-width: none;
   object-fit: contain;
-  object-position: bottom right;
+  object-position: bottom center;
 }
 
 .bridal-showcase__outline {
   position: absolute;
   bottom: 0;
-  right: 0;
-  transform: translate(8px, -4px);
-  opacity: 0.38;
+  left: 50%;
+  transform: translateX(calc(-50% + 9px)) translateY(-4px);
+  opacity: 0.42;
   filter: drop-shadow(1.5px 0 0 #e6cca5) drop-shadow(-1.5px 0 0 #e6cca5)
     drop-shadow(0 -1.5px 0 #e6cca5) brightness(0.15) contrast(1.4);
   z-index: 1;
@@ -92,73 +98,106 @@
 .bridal-showcase__model {
   position: relative;
   z-index: 2;
-  filter: drop-shadow(-10px 18px 34px rgba(0, 0, 0, 0.72));
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72));
 }
 
-/* Editorial Text Overlay */
+/* Bold Foreground Copy */
 .bridal-showcase__copy {
   position: relative;
-  z-index: 4;
-  padding: 1.4rem 1.35rem;
-  max-width: 24rem;
+  z-index: 5;
+  padding: 1.35rem;
+  width: 100%;
+  max-width: 31rem;
 }
 
-.bridal-showcase__eyebrow {
-  font-size: 0.7rem;
-  color: #e6cca5;
-}
-
-.bridal-showcase__eyebrow::before {
-  background-color: #e6cca5;
+.bridal-showcase__slide-text {
+  animation: fadeUp 420ms var(--ease-luxury) both;
 }
 
 .bridal-showcase__title {
-  margin-top: 0.45rem;
-  font-size: clamp(1.65rem, 3.6vw, 2.85rem);
-  line-height: 1.06;
+  margin: 0;
+  font-size: clamp(1.7rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
   color: #ffffff;
-  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
 }
 
-.bridal-showcase__title-outline {
+.bridal-showcase__title-gold {
   display: block;
-  color: transparent;
-  -webkit-text-stroke: 1.15px #e6cca5;
-  text-shadow: none;
+  color: #e6cca5;
+}
+
+.bridal-showcase__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.1rem;
 }
 
 .bridal-showcase__link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 1rem;
-  padding: 0 0 0.35rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-pill);
   border: 0;
-  border-bottom: 1px solid #e6cca5;
-  background: transparent;
+  background: linear-gradient(135deg, #e5cba4, #c5a474);
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  color: #e6cca5;
-  transition: gap var(--transition-fast), color var(--transition-fast);
+  color: var(--bg-obsidian);
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.55);
+  transition: gap var(--transition-fast), transform var(--transition-fast);
 }
 
 .bridal-showcase__link:hover {
-  gap: 0.9rem;
-  color: #ffffff;
-  border-bottom-color: #ffffff;
+  gap: 0.85rem;
+  transform: translateY(-2px);
+}
+
+.bridal-showcase__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.bridal-showcase__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: rgba(250, 249, 246, 0.28);
+  transition: width var(--transition-fast), background-color var(--transition-fast);
+}
+
+.bridal-showcase__dot--active {
+  width: 1.6rem;
+  background-color: #e6cca5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bridal-showcase__bg,
+  .bridal-showcase__depth-word,
+  .bridal-showcase__model-wrap {
+    transition: none;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }
 
 @media (min-width: 900px) {
   .bridal-showcase__stage {
-    height: 410px;
+    height: 430px;
     align-items: center;
   }
 
   .bridal-showcase__scrim {
     background: linear-gradient(
       90deg,
-      rgba(12, 13, 16, 0.88) 0%,
+      rgba(12, 13, 16, 0.86) 0%,
       rgba(12, 13, 16, 0.48) 46%,
       rgba(12, 13, 16, 0.1) 100%
     );
@@ -166,18 +205,36 @@
 
   .bridal-showcase__depth-word {
     top: 50%;
-    left: 72%;
-    transform: translate(-50%, -50%);
+    left: 68%;
+    font-size: clamp(3.3rem, 16vw, 9.5rem);
+    letter-spacing: 0.12em;
+    color: rgba(230, 204, 165, 0.22);
+    -webkit-text-stroke: 1.25px rgba(230, 204, 165, 0.45);
   }
 
   .bridal-showcase__model-wrap {
     top: 0.75rem;
+    left: auto;
     right: 3%;
     width: 48%;
+    height: calc(100% - 0.75rem);
+    justify-content: flex-end;
+  }
+
+  .bridal-showcase__outline,
+  .bridal-showcase__model {
+    max-width: 100%;
+    object-position: bottom right;
+  }
+
+  .bridal-showcase__outline {
+    left: auto;
+    right: 0;
+    transform: translate(9px, -4px);
   }
 
   .bridal-showcase__copy {
     padding: 2.5rem 3.5rem;
-    max-width: 34rem;
+    max-width: 35rem;
   }
 }

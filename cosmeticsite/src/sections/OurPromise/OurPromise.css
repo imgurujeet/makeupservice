@@ -3,7 +3,7 @@
   overflow: hidden;
   background-color: var(--bg-obsidian);
   color: var(--ink-on-dark);
-  padding-block: clamp(3rem, 5.5vw, 5rem);
+  padding-block: clamp(3rem, 5.5vw, 5.5rem);
 }
 
 .our-promise__art {
@@ -20,7 +20,7 @@
   z-index: 1;
 }
 
-/* Compact 2x2 Grid on Phone, 4-Column Row on Desktop */
+/* Compact 2x2 Grid on Phone, Staggered 4-Column Editorial Row on Desktop */
 .our-promise__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -32,11 +32,16 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 1.05rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(180deg, rgba(25, 27, 33, 0.92) 0%, rgba(18, 20, 25, 0.96) 100%);
-  border: 1px solid rgba(230, 204, 165, 0.16);
-  transition: border-color var(--transition-base), transform var(--transition-base);
+  padding: 1.15rem;
+  border-radius: 16px;
+  background: radial-gradient(
+    circle at 18% 12%,
+    rgba(230, 204, 165, 0.1) 0%,
+    rgba(24, 26, 32, 0.94) 52%,
+    rgba(14, 16, 20, 0.98) 100%
+  );
+  border: 1px solid rgba(230, 204, 165, 0.18);
+  transition: border-color var(--transition-base);
 }
 
 .our-promise__card::before {
@@ -45,51 +50,106 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(230, 204, 165, 0.55), transparent);
+  height: 2px;
+  background: linear-gradient(90deg, rgba(230, 204, 165, 0.75), rgba(184, 155, 114, 0.2), transparent);
 }
 
 .our-promise__card:hover {
-  border-color: rgba(230, 204, 165, 0.48);
-  transform: translateY(-2px);
+  border-color: rgba(230, 204, 165, 0.42);
+}
+
+.our-promise__watermark {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -0.35rem;
+  font-family: var(--font-display);
+  font-size: 3.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(230, 204, 165, 0.09);
+  pointer-events: none;
+  user-select: none;
+  transition: -webkit-text-stroke-color var(--transition-base);
+}
+
+.our-promise__card:hover .our-promise__watermark {
+  -webkit-text-stroke-color: rgba(230, 204, 165, 0.26);
 }
 
 .our-promise__card-top {
+  position: relative;
+  z-index: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.15rem;
 }
 
-.our-promise__num {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: #e6cca5;
-}
-
+/* Pure Gold Icon — No Clunky Box Border */
 .our-promise__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  border: 1px solid rgba(230, 204, 165, 0.24);
-  color: #e6cca5;
+  color: #f0d7b1;
+  filter: drop-shadow(0 0 12px rgba(230, 204, 165, 0.25));
 }
 
+.our-promise__num {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(230, 204, 165, 0.75);
+}
+
+/* Metallic Champagne-Gold Shimmer + Expanding Hairline Text Effect */
 .our-promise__card-title {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
   font-size: clamp(1rem, 2.2vw, 1.25rem);
-  color: var(--ink-on-dark);
+  background: linear-gradient(90deg, #faf9f6 0%, #f3dcba 45%, #e6cca5 55%, #faf9f6 100%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.35rem;
+  transition: background-position 550ms var(--ease-luxury);
+}
+
+.our-promise__card-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, #f3dcba, transparent);
+  transition: width 380ms var(--ease-luxury);
+}
+
+.our-promise__card:hover .our-promise__card-title {
+  background-position: 0% 0;
+}
+
+.our-promise__card:hover .our-promise__card-title::after {
+  width: 2.75rem;
 }
 
 .our-promise__card-desc {
+  position: relative;
+  z-index: 1;
   margin: 0.45rem 0 0;
   font-size: clamp(0.78rem, 1.3vw, 0.88rem);
   line-height: 1.55;
   color: var(--ink-on-dark-muted);
+  transition: color var(--transition-base);
+}
+
+.our-promise__card:hover .our-promise__card-desc {
+  color: rgba(250, 249, 246, 0.86);
 }
 
 @media (min-width: 760px) {
@@ -98,12 +158,17 @@
   }
 
   .our-promise__card {
-    padding: 1.65rem;
+    padding: 1.75rem;
   }
 }
 
 @media (min-width: 1024px) {
   .our-promise__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: 1rem;
+  }
+
+  .our-promise__card--stagger {
+    transform: translateY(14px);
   }
 }

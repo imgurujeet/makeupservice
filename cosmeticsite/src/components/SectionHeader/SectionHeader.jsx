@@ -9,9 +9,8 @@ export default function SectionHeader({
 }) {
   return (
     <div
-      className={`section-header section-header--${align} ${
-        dark ? 'section-header--dark' : ''
-      }`}
+      className={`section-header section-header--${align} ${dark ? 'section-header--dark' : ''
+        }`}
     >
       {eyebrow && <span className="eyebrow">{eyebrow}</span>}
       <h2 className="display-title section-header__title">{title}</h2>

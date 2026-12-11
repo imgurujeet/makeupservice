@@ -71,7 +71,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 1.6rem;
+  margin-top: 1.65rem;
   padding: 0 0 0.45rem;
   border: 0;
   border-bottom: 1px solid #e6cca5;
@@ -89,6 +89,34 @@
   gap: 1rem;
   color: #ffffff;
   border-bottom-color: #ffffff;
+}
+
+.hero__sound-btn {
+  position: absolute;
+  top: 5.35rem;
+  right: var(--gutter);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 204, 165, 0.38);
+  background-color: rgba(12, 13, 16, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #e6cca5;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.hero__sound-btn:hover {
+  background-color: rgba(12, 13, 16, 0.85);
+  border-color: #e6cca5;
+  color: #ffffff;
+  transform: scale(1.05);
 }
 
 /* Desktop Landscape Alignment */

@@ -63,9 +63,9 @@ export const PROCESS_STEPS = [
       'Cooling hydration & skin-safe luxury primers',
       'Custom shades blended for warm & golden tones',
     ],
-    image: '/images/haldi-ceremony.jpg',
-    imagePosition: 'center 32%',
-    imageAlt: 'Smiling Indian bride glowing in natural morning light',
+    image: '/images/skin-prep.jpg',
+    imagePosition: 'center 35%',
+    imageAlt: 'Dewy hydrated glass skin close-up during skin prep',
   },
   {
     id: 'soft-glam',
@@ -82,9 +82,9 @@ export const PROCESS_STEPS = [
       'Soft kohl eyes, fluttery lashes & warm gold glow',
       'Hairstyling & dupatta pinning done seamlessly',
     ],
-    image: '/images/bridal-category.jpg',
-    imagePosition: 'center 60%',
-    imageAlt: 'Indian bride in red lehenga with traditional bridal makeup',
+    image: '/images/soft-layering.jpg',
+    imagePosition: 'center 25%',
+    imageAlt: 'Indian bride with soft luminous blush, shimmer eyes, and emerald-gold jewellery',
   },
   {
     id: 'long-wear',
@@ -101,9 +101,9 @@ export const PROCESS_STEPS = [
       'Smudge-resistant eyes & transfer-proof lip colour',
       'Complimentary mini touch-up pouch included',
     ],
-    image: '/images/mehndi-art.jpg',
-    imagePosition: 'center 45%',
-    imageAlt: 'Intricate bridal mehndi artistry for wedding celebrations',
+    image: '/images/long-wear.jpg',
+    imagePosition: 'center 25%',
+    imageAlt: 'Finished Indian bridal look with matte lip, temple jewellery, and flowers',
   },
 ];
 

@@ -1,4 +1,3 @@
-import { ShieldCheck } from 'lucide-react';
 import './Footer.css';
 
 export default function Footer() {
@@ -7,59 +6,51 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand-col">
-            <a href="#" className="footer__brand" aria-label="Sajna Studio Home">
+            <a href="#" className="footer__brand" aria-label="sajna Home">
               <span className="footer__mark" aria-hidden="true" />
               <span className="footer__wordmark">sajna</span>
             </a>
             <p className="footer__tagline">
-              Soft, glowing, sweat-proof bridal makeup and trained wedding reception &amp;
-              service staff across Patna, Bihar.
+              Bridal makeup &amp; wedding hospitality crew across Patna.
             </p>
-            <div className="footer__badge">
-              <ShieldCheck size={15} strokeWidth={1.6} />
-              <span>100% Sanitized Kits · Original Luxury Brands</span>
-            </div>
           </div>
 
           <div className="footer__col">
-            <h3 className="footer__heading">Packages</h3>
+            <h3 className="footer__heading">Links</h3>
             <ul className="footer__list">
-              <li><a href="#services">Bridal &amp; Groom Makeup</a></li>
-              <li><a href="#services">Haldi, Mehendi &amp; Sangeet</a></li>
-              <li><a href="#services">Party &amp; Family Makeup</a></li>
-              <li><a href="#services">Reception Girls &amp; Service Staff</a></li>
-            </ul>
-          </div>
-
-          <div className="footer__col">
-            <h3 className="footer__heading">Studio</h3>
-            <ul className="footer__list">
-              <li><a href="#promise">Hygiene &amp; Standards</a></li>
+              <li><a href="#services">Packages</a></li>
               <li><a href="#process">How We Work</a></li>
-              <li><a href="#faq">Common Questions</a></li>
-              <li><a href="#book">General Enquiry</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#book">Enquiry</a></li>
             </ul>
           </div>
 
           <div className="footer__col">
-            <h3 className="footer__heading">Location</h3>
+            <h3 className="footer__heading">Contact</h3>
             <ul className="footer__list footer__list--muted">
-              <li>Serving All Over Patna</li>
-              <li>Home &amp; Hotel Visits</li>
-              <li>Banquet &amp; Lawn Venues</li>
-              <li>hello@sajna-patna.example</li>
+              <li>Patna, Bihar</li>
+              <li>
+                <a href="https://wa.me/918228946317" target="_blank" rel="noreferrer">
+                  +91 82289 46317
+                </a>
+              </li>
+              <li>
+                <a href="mailto:hello@sajna.com">hello@sajna.com</a>
+              </li>
             </ul>
           </div>
         </div>
 
-        <div className="footer__bottom">
-          <p className="footer__copy">
-            © {new Date().getFullYear()} Sajna Studio. Luxury Makeup Service.
+        <blockquote className="footer__quote-block">
+          <p className="display-title footer__quote">
+            “Beauty begins the moment you{' '}
+            <span className="footer__quote-gold">decide to be yourself.”</span>
           </p>
-          <div className="footer__legal">
-            <a href="#promise">Hygiene Promise</a>
-            <a href="#book">Bridal Booking</a>
-          </div>
+          <footer className="footer__quote-author">— Coco Chanel</footer>
+        </blockquote>
+
+        <div className="footer__bottom">
+          <p className="footer__copy">© {new Date().getFullYear()} sajna</p>
         </div>
       </div>
     </footer>

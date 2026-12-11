@@ -35,7 +35,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:hello@sajna.com">hello@sajna.com</a>
+                <a href="mailto:hello@thebridaldiva.com">hello@thebridaldiva.com</a>
               </li>
             </ul>
           </div>

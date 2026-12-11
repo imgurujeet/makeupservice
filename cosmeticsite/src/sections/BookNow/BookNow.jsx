@@ -79,7 +79,7 @@ export default function BookNow() {
             </li>
             <li>
               <Mail size={16} strokeWidth={1.6} aria-hidden="true" />
-              <a href="mailto:hello@sajna.com">hello@sajna.com</a>
+              <a href="mailto:hello@thebridaldiva.com">hello@thebridaldiva.com</a>
             </li>
           </ul>
         </div>

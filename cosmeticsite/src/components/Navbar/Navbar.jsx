@@ -90,9 +90,9 @@ export default function Navbar({ onOpenBooking }) {
     <>
       <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
         <div className="container navbar__inner">
-          <a href="#" className="navbar__brand" aria-label="Sajna Patna Home">
+          <a href="#" className="navbar__brand" aria-label="The Bridal Diva Home">
             <span className="navbar__mark" aria-hidden="true" />
-            <span className="navbar__wordmark">sajna</span>
+            <span className="navbar__wordmark">The Bridal Diva</span>
           </a>
 
           <nav className="navbar__links" aria-label="Primary Navigation">

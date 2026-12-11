@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="18" fill="#0c0d10" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" fill="none" stroke="#e6cca5" stroke-opacity="0.4" stroke-width="1.5" />
+  <text
+    x="31"
+    y="41"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="24"
+    font-weight="700"
+    font-style="italic"
+    letter-spacing="-1"
+    fill="#e6cca5"
+  >
+    BD
+  </text>
+  <circle cx="49" cy="18" r="2.8" fill="#e6cca5" />
+</svg>

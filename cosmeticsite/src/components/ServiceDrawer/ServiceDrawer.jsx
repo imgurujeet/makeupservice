@@ -43,12 +43,12 @@ export default function ServiceDrawer({ open, onClose, onSelectService }) {
         className="drawer-panel"
         role="dialog"
         aria-modal="true"
-        aria-label="Sajna Patna Services & Navigation"
+        aria-label="The Bridal Diva Services & Navigation"
       >
         <div className="drawer-header">
           <div className="drawer-brand">
             <span className="drawer-brand-dot" aria-hidden="true" />
-            <span className="drawer-brand-text">sajna · patna</span>
+            <span className="drawer-brand-text">The Bridal Diva</span>
           </div>
           <button
             type="button"

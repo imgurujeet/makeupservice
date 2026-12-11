@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className="wa-float"
-      aria-label="Chat on WhatsApp with Sajna Patna"
+      aria-label="Chat on WhatsApp with The Bridal Diva"
     >
       <span className="wa-float__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">

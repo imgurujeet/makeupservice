@@ -1,5 +1,5 @@
 /**
- * Centralized content & photography for Sajna Patna.
+ * Centralized content & photography for The Bridal Diva.
  * Swap any `image` URL here to use your own studio photography globally.
  */
 
@@ -35,7 +35,7 @@ export const BRIDAL_SHOWCASE = {
 export const WHATSAPP_CONFIG = {
   phone: '918228946317',
   message:
-    'Hi Sajna Patna, I would like to check availability for bridal makeup / wedding crew in Patna.',
+    'Hi The Bridal Diva, I would like to check availability for bridal makeup / wedding crew in Patna.',
   label: 'WhatsApp',
 };
 

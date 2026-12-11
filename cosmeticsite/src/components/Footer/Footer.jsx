@@ -6,9 +6,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand-col">
-            <a href="#" className="footer__brand" aria-label="sajna Home">
+            <a href="#" className="footer__brand" aria-label="The Bridal Diva Home">
               <span className="footer__mark" aria-hidden="true" />
-              <span className="footer__wordmark">sajna</span>
+              <span className="footer__wordmark">The Bridal Diva</span>
             </a>
             <p className="footer__tagline">
               Bridal makeup &amp; wedding hospitality crew across Patna.
@@ -50,7 +50,7 @@ export default function Footer() {
         </blockquote>
 
         <div className="footer__bottom">
-          <p className="footer__copy">© {new Date().getFullYear()} sajna</p>
+          <p className="footer__copy">© {new Date().getFullYear()} The Bridal Diva</p>
         </div>
       </div>
     </footer>

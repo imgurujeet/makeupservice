@@ -56,18 +56,13 @@ const SERVICE_QUESTIONS = {
   'wedding-crew': [
     {
       name: 'receptionGirlsCount',
-      label: 'Number of Reception Welcome Girls',
-      options: ['None', '2 Reception Girls', '4 Reception Girls', '6+ Reception Girls'],
+      label: 'Reception Welcome Girls',
+      options: ['None', '2 Girls', '4 Girls', '6+ Girls'],
     },
     {
       name: 'waitersCount',
       label: 'Service Waiters (Male / Female)',
-      options: [
-        '4 Male Waiters',
-        '4 Female Waiters',
-        '6 Mixed (Male & Female)',
-        '10+ Full Banquet Crew',
-      ],
+      options: ['4 Male', '4 Female', '6 Mixed', '10+ Full Crew'],
     },
     {
       name: 'crewShift',
@@ -177,26 +172,39 @@ export default function BookingModal({ serviceId, onChangeService, onClose }) {
 
       <div className="bmodal-card">
         <div className="bmodal-header">
-          <div>
-            <span className="bmodal-eyebrow">Package Inquiry · Patna</span>
-            <h2 id="bmodal-title" className="display-title bmodal-title">
-              {activeService.title}
-            </h2>
+          <div className="bmodal-header-main">
+            <img
+              src={activeService.image}
+              alt=""
+              className="bmodal-thumb"
+              style={
+                activeService.imagePosition
+                  ? { objectPosition: activeService.imagePosition }
+                  : undefined
+              }
+            />
+            <div className="bmodal-header-text">
+              <span className="bmodal-eyebrow">{activeService.tag}</span>
+              <h2 id="bmodal-title" className="display-title bmodal-title">
+                {activeService.title}
+              </h2>
+            </div>
           </div>
+
           <button
             type="button"
             className="bmodal-close"
             onClick={handleClose}
             aria-label="Close booking form"
           >
-            <X size={18} strokeWidth={1.7} />
+            <X size={17} strokeWidth={1.75} />
           </button>
         </div>
 
         <div className="bmodal-body">
           {submitted ? (
             <div className="bmodal-success" role="status">
-              <CheckCircle2 size={34} strokeWidth={1.5} className="bmodal-success-icon" />
+              <CheckCircle2 size={36} strokeWidth={1.5} className="bmodal-success-icon" />
               <h3 className="display-title bmodal-success-title">
                 Request received!
               </h3>
@@ -210,20 +218,23 @@ export default function BookingModal({ serviceId, onChangeService, onClose }) {
             </div>
           ) : (
             <form className="bmodal-form" onSubmit={handleSubmit} noValidate>
-              <label className="bmodal-field">
-                <span>Selected Package</span>
-                <select
-                  name="packageChoice"
-                  value={activeService.id}
-                  onChange={(e) => onChangeService(e.target.value)}
-                >
-                  {SERVICES_LIST.map((s) => (
-                    <option key={s.id} value={s.id}>
+              <div className="bmodal-switcher" role="tablist" aria-label="Switch package">
+                {SERVICES_LIST.map((s) => {
+                  const isActive = s.id === activeService.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`bmodal-tab ${isActive ? 'bmodal-tab--active' : ''}`}
+                      onClick={() => onChangeService(s.id)}
+                    >
                       {s.title}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                    </button>
+                  );
+                })}
+              </div>
 
               <div className="bmodal-row">
                 <label className="bmodal-field">
@@ -255,31 +266,39 @@ export default function BookingModal({ serviceId, onChangeService, onClose }) {
                   type="text"
                   value={eventDateCity}
                   onChange={(e) => setEventDateCity(e.target.value)}
-                  placeholder="24 Nov 2026 · Patna"
+                  placeholder="24 Nov 2026 · Boring Road, Patna"
                   required
                 />
               </label>
 
               {dynamicFields.length > 0 && (
                 <div className="bmodal-dynamic">
-                  <p className="bmodal-dynamic-label">{activeService.title} Details</p>
-                  <div className="bmodal-row">
-                    {dynamicFields.map((field) => (
-                      <label key={field.name} className="bmodal-field">
-                        <span>{field.label}</span>
-                        <select
-                          name={field.name}
-                          value={currentExtras[field.name] || field.options[0]}
-                          onChange={(e) => handleExtraChange(field.name, e.target.value)}
-                        >
-                          {field.options.map((opt) => (
-                            <option key={opt} value={opt}>
-                              {opt}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    ))}
+                  <p className="bmodal-dynamic-label">Customize {activeService.title}</p>
+                  <div className="bmodal-groups">
+                    {dynamicFields.map((field) => {
+                      const selectedVal = currentExtras[field.name] || field.options[0];
+                      return (
+                        <div key={field.name} className="bmodal-chip-group">
+                          <span className="bmodal-chip-title">{field.label}</span>
+                          <div className="bmodal-chips">
+                            {field.options.map((opt) => {
+                              const selected = selectedVal === opt;
+                              return (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  className={`bmodal-chip ${selected ? 'bmodal-chip--active' : ''}`}
+                                  onClick={() => handleExtraChange(field.name, opt)}
+                                  aria-pressed={selected}
+                                >
+                                  {opt}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -302,8 +321,12 @@ export default function BookingModal({ serviceId, onChangeService, onClose }) {
 
               <button type="submit" className="bmodal-submit" disabled={submitting}>
                 <span>{submitting ? 'Sending...' : 'Check Date Availability'}</span>
-                <ArrowUpRight size={16} strokeWidth={1.75} />
+                <ArrowUpRight size={16} strokeWidth={1.85} />
               </button>
+
+              <p className="bmodal-note">
+                No advance needed to check availability across Patna.
+              </p>
             </form>
           )}
         </div>

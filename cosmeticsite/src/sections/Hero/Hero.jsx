@@ -1,13 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX } from 'lucide-react';
+import LottieArt from '../../components/LottieArt/LottieArt';
+import WhatsAppIcon from '../../components/WhatsAppIcon/WhatsAppIcon';
+import { usePlan } from '../../plan/planContext';
+import { whatsappLink } from '../../utils/whatsapp';
 import { HERO_DATA } from '../../data/makeupData';
 import './Hero.css';
 
-export default function Hero({ onOpenBooking }) {
+export default function Hero() {
+  const { openPlan, count } = usePlan();
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const isInViewRef = useRef(true);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -21,10 +26,7 @@ export default function Hero({ onOpenBooking }) {
       try {
         await video.play();
       } catch {
-        // Browser blocked unmuted autoplay; fall back to muted so video still plays
-        video.muted = true;
-        if (!cancelled) setIsMuted(true);
-        video.play().catch(() => {});
+        // Autoplay refused (e.g. data saver): the poster stays in place.
       }
     };
 
@@ -36,9 +38,8 @@ export default function Hero({ onOpenBooking }) {
       }
     };
 
-    // Subtle ambient volume (22%) so music never feels loud or intrusive
-    video.volume = 0.22;
-    video.muted = false;
+    // Starts silent; visitors turn the music on themselves
+    video.muted = true;
     tryPlay();
 
     const observer = new IntersectionObserver(
@@ -86,6 +87,7 @@ export default function Hero({ onOpenBooking }) {
           className="hero__video"
           autoPlay
           loop
+          muted
           playsInline
           preload="metadata"
           poster={HERO_DATA.posterImage}
@@ -98,6 +100,7 @@ export default function Hero({ onOpenBooking }) {
           />
         </video>
         <div className="hero__scrim" />
+        <LottieArt name="petals" loop ambient className="hero__petals" fit="xMidYMid slice" />
       </div>
 
       {/* Top-Right Round Sound / Mute Icon */}
@@ -125,14 +128,30 @@ export default function Hero({ onOpenBooking }) {
           </h1>
           <p className="hero__subtitle animate-fade-up animate-delay-1">{HERO_DATA.subheadline}</p>
 
-          <button
-            type="button"
-            className="hero__editorial-link animate-fade-up animate-delay-2"
-            onClick={() => onOpenBooking && onOpenBooking('bridal')}
-          >
-            <span>{HERO_DATA.primaryCta}</span>
-            <ArrowRight size={17} strokeWidth={1.6} />
-          </button>
+          <div className="hero__actions animate-fade-up animate-delay-2" data-hides-bar>
+            <button
+              type="button"
+              className="btn btn--gold"
+              onClick={() => openPlan(count ? 'details' : 'pick')}
+            >
+              {HERO_DATA.primaryCta}
+            </button>
+            <a
+              className="btn btn--ghost-light"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppIcon />
+              <span>{HERO_DATA.secondaryCta}</span>
+            </a>
+          </div>
+
+          <ul className="hero__facts animate-fade-up animate-delay-3">
+            {HERO_DATA.highlights.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

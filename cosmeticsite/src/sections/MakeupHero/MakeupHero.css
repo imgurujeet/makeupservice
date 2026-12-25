@@ -1,0 +1,86 @@
+.makeup-hero {
+  position: relative;
+  padding-block: 7rem clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 78% 40%, #55252f 0%, #28141a 50%, #150d10 90%);
+  color: var(--ink-on-dark);
+}
+
+.makeup-hero__petals {
+  position: absolute;
+  inset: 0;
+  opacity: 0.75;
+}
+
+.makeup-hero__grid {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.makeup-hero__title {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  text-wrap: balance;
+}
+
+.makeup-hero__lead {
+  max-width: 32rem;
+  margin: 1.1rem 0 0;
+  color: rgba(250, 249, 246, 0.88);
+}
+
+.makeup-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.7rem;
+}
+
+.makeup-hero__photos {
+  position: relative;
+  padding: 0 0 3.5rem 0;
+}
+
+/* Arched like a mandap doorway */
+.makeup-hero__photos img {
+  object-fit: cover;
+  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+}
+
+.makeup-hero__photos img:first-child {
+  width: 72%;
+  aspect-ratio: 3 / 4;
+  margin-left: auto;
+  object-position: center 20%;
+  animation: fadeUp 900ms var(--ease-luxury) both;
+}
+
+.makeup-hero__photos img:last-child {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  aspect-ratio: 3 / 4;
+  object-position: center 30%;
+  outline: 6px solid #28141a;
+  animation: fadeUp 900ms var(--ease-luxury) 180ms both;
+}
+
+@media (max-width: 479px) {
+  .makeup-hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .makeup-hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+  }
+
+  .makeup-hero__photos {
+    max-width: 27rem;
+    justify-self: end;
+  }
+}

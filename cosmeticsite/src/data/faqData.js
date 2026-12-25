@@ -1,5 +1,20 @@
 export const FAQ_ITEMS = [
   {
+    question: 'What does the bridal starting price include?',
+    answer:
+      'Bridal makeup starts at ₹24,999 and covers skin prep, an HD or Airbrush finish, hairstyling, lashes, and dupatta setting at your home or venue. We confirm your final quote before you book.',
+  },
+  {
+    question: 'Do I need to pay anything to check my date?',
+    answer:
+      'No. Checking availability is free and needs no advance. Send us your date and area, and we will tell you if it is open.',
+  },
+  {
+    question: 'Can I try my look before the wedding?',
+    answer:
+      'Yes. Pick “Yes, schedule a trial” when you check your date, or ask us on WhatsApp for trial timings and cost.',
+  },
+  {
     question: 'Do you provide makeup and wedding crew service all over Patna?',
     answer:
       'Yes. Our makeup artists, reception welcome girls, and service staff travel to homes, hotels, and banquet halls anywhere across Patna.',

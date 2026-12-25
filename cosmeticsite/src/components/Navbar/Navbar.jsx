@@ -1,22 +1,16 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowUpRight, ChevronLeft } from 'lucide-react';
-import ServiceDrawer from '../ServiceDrawer/ServiceDrawer';
+import { Link, NavLink } from 'react-router';
+import { ChevronLeft, Menu } from 'lucide-react';
+import { PAGES } from '../../data/pages';
+import { usePlan } from '../../plan/planContext';
 import './Navbar.css';
 
-const NAV_LINKS = [
-  { label: 'How We Work', href: '#process' },
-  { label: 'Our Promise', href: '#promise' },
-  { label: 'Packages', href: '#services' },
-  { label: 'FAQ', href: '#faq' },
-];
-
-export default function Navbar({ onOpenBooking }) {
+export default function Navbar({ solid }) {
+  const { openPlan, isOpen, count } = usePlan();
   const [scrolled, setScrolled] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [tabTopPct, setTabTopPct] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [dragOffsetX, setDragOffsetX] = useState(0);
-  const hasAutoPoppedRef = useRef(false);
   const dragRef = useRef({
     active: false,
     moved: false,
@@ -27,13 +21,7 @@ export default function Navbar({ onOpenBooking }) {
 
   useEffect(() => {
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-
-      if (y > 220 && !hasAutoPoppedRef.current) {
-        hasAutoPoppedRef.current = true;
-        setDrawerOpen(true);
-      }
+      setScrolled(window.scrollY > 24);
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -41,10 +29,9 @@ export default function Navbar({ onOpenBooking }) {
   }, []);
 
   const openServices = () => {
-    hasAutoPoppedRef.current = true;
     setDragging(false);
     setDragOffsetX(0);
-    setDrawerOpen(true);
+    openPlan();
   };
 
   const handlePointerDown = (e) => {
@@ -88,18 +75,18 @@ export default function Navbar({ onOpenBooking }) {
 
   return (
     <>
-      <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+      <header className={`navbar ${scrolled || solid ? 'navbar--scrolled' : ''}`}>
         <div className="container navbar__inner">
-          <a href="#" className="navbar__brand" aria-label="The Bridal Diva Home">
+          <Link to="/" className="navbar__brand" aria-label="The Bridal Diva Home">
             <span className="navbar__mark" aria-hidden="true" />
             <span className="navbar__wordmark">The Bridal Diva</span>
-          </a>
+          </Link>
 
           <nav className="navbar__links" aria-label="Primary Navigation">
-            {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="navbar__link">
-                {link.label}
-              </a>
+            {PAGES.map((page) => (
+              <NavLink key={page.path} to={page.path} end className="navbar__link">
+                {page.label}
+              </NavLink>
             ))}
           </nav>
 
@@ -107,10 +94,23 @@ export default function Navbar({ onOpenBooking }) {
             <button
               type="button"
               className="navbar__cta"
-              onClick={() => onOpenBooking && onOpenBooking('bridal')}
+              onClick={openServices}
             >
-              <span>Book Your Date</span>
-              <ArrowUpRight size={14} strokeWidth={1.75} />
+              <span>My plan</span>
+              {count > 0 && (
+                <span key={count} className="navbar__count">
+                  {count}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              className="navbar__menu"
+              aria-label="Open menu and plan"
+              aria-expanded={isOpen}
+              onClick={openServices}
+            >
+              <Menu size={22} strokeWidth={1.75} />
             </button>
           </div>
         </div>
@@ -120,28 +120,26 @@ export default function Navbar({ onOpenBooking }) {
       <button
         type="button"
         className={`edge-tab ${dragging ? 'edge-tab--dragging' : ''} ${
-          drawerOpen ? 'edge-tab--hidden' : ''
+          isOpen ? 'edge-tab--hidden' : ''
         }`}
         style={{
           top: `${tabTopPct}%`,
           '--drag-x': `${dragOffsetX}px`,
         }}
-        aria-label="Open all services"
-        aria-expanded={drawerOpen}
+        aria-label="Open my plan"
+        aria-expanded={isOpen}
+        onClick={(e) => {
+          // Keyboard presses only; pointers are handled below
+          if (e.detail === 0) openServices();
+        }}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
       >
         <ChevronLeft size={16} strokeWidth={2} className="edge-tab__arrow" />
-        <span className="edge-tab__label">Services</span>
+        <span className="edge-tab__label">Plan event</span>
       </button>
-
-      <ServiceDrawer
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        onSelectService={onOpenBooking}
-      />
     </>
   );
 }

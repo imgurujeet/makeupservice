@@ -1,0 +1,9 @@
+.lottie-art {
+  display: block;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.lottie-art svg {
+  display: block;
+}

@@ -143,9 +143,86 @@ button {
     scroll-behavior: auto;
   }
 
-  .animate-fade-up,
-  .ambient-motion svg * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Fade only: a transform here would break sticky sections */
+.page-enter {
+  animation: pageEnter 420ms ease both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 4.4rem;
+}
+
+/* Shared buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 3.1rem;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--gold {
+  background-color: #e6cca5;
+  color: var(--bg-obsidian);
+}
+
+.btn--gold:hover {
+  background-color: #f1dcbb;
+}
+
+.btn--dark {
+  background-color: var(--bg-obsidian);
+  color: #f1dcbb;
+}
+
+.btn--dark:hover {
+  background-color: #262932;
+}
+
+.btn--whatsapp {
+  background-color: #25d366;
+  color: #06250f;
+}
+
+.btn--whatsapp:hover {
+  background-color: #46e081;
+}
+
+.btn--ghost-light {
+  border-color: rgba(250, 249, 246, 0.45);
+  background-color: rgba(12, 13, 16, 0.35);
+  color: #ffffff;
+}
+
+.btn--ghost-light:hover {
+  border-color: #ffffff;
+  background-color: rgba(12, 13, 16, 0.6);
 }

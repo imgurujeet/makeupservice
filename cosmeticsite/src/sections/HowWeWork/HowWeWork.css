@@ -17,17 +17,8 @@
 }
 
 /* Scroll Runway + Pinned Viewport Stage (01 -> 02 -> 03 In-Place) */
-.how-we-work__runway {
-  min-height: 210svh;
-}
-
 .how-we-work__pin {
-  position: sticky;
-  top: 4.4rem;
-  min-height: calc(100svh - 4.4rem);
-  display: flex;
-  align-items: center;
-  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: var(--section-py);
 }
 
 /* Bento Grid Architecture */
@@ -267,7 +258,7 @@
 
 .how-we-work__step-watermark {
   position: absolute;
-  right: 3.5rem;
+  right: 4.6rem;
   top: 0.35rem;
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 4.5vw, 3.2rem);
@@ -313,8 +304,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 3rem;
+  height: 3rem;
   flex-shrink: 0;
   border-radius: 10px;
   border: 1px solid rgba(184, 155, 114, 0.35);
@@ -328,6 +319,11 @@
   border-color: rgba(230, 204, 165, 0.55);
   color: #e6cca5;
   transform: rotate(-4deg) scale(1.06);
+}
+
+.how-we-work__step-art {
+  width: 2.4rem;
+  height: 2.4rem;
 }
 
 .how-we-work__step-body {
@@ -381,7 +377,16 @@
 /* Desktop Bento: Center-Aligned Pinned Stage */
 @media (min-width: 900px) {
   .how-we-work__runway {
-    min-height: 240svh;
+    min-height: 200svh;
+  }
+
+  .how-we-work__pin {
+    position: sticky;
+    top: 4.4rem;
+    min-height: calc(100svh - 4.4rem);
+    display: flex;
+    align-items: center;
+    padding-block: 2.5rem;
   }
 
   .how-we-work__bento {

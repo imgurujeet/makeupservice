@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { BRIDAL_SHOWCASE } from '../../data/makeupData';
+import { usePlan } from '../../plan/planContext';
 import './BridalShowcase.css';
 
 const PROMO_SLIDES = [
@@ -23,14 +24,15 @@ const PROMO_SLIDES = [
   {
     id: 'doorstep',
     backWord: 'DOORSTEP',
-    lineOne: 'Makeup & Crew',
-    lineTwo: 'At Your Home or Hall.',
-    cta: 'Book Makeup + Staff',
-    serviceId: 'wedding-crew',
+    lineOne: 'We Come To You,',
+    lineTwo: 'At Home or Hall.',
+    cta: 'Book Family Makeup',
+    serviceId: 'party-family',
   },
 ];
 
-export default function BridalShowcase({ onOpenBooking }) {
+export default function BridalShowcase() {
+  const { bookService } = usePlan();
   const stageRef = useRef(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
@@ -151,7 +153,7 @@ export default function BridalShowcase({ onOpenBooking }) {
               <button
                 type="button"
                 className="bridal-showcase__link"
-                onClick={() => onOpenBooking && onOpenBooking(activeSlide.serviceId)}
+                onClick={() => bookService(activeSlide.serviceId)}
               >
                 <span>{activeSlide.cta}</span>
                 <ArrowRight size={16} strokeWidth={1.75} />

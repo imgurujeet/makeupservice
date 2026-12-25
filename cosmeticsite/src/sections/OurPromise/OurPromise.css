@@ -58,49 +58,10 @@
   border-color: rgba(230, 204, 165, 0.42);
 }
 
-.our-promise__watermark {
-  position: absolute;
-  right: 0.75rem;
-  bottom: -0.35rem;
-  font-family: var(--font-display);
-  font-size: 3.75rem;
-  font-weight: 700;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(230, 204, 165, 0.09);
-  pointer-events: none;
-  user-select: none;
-  transition: -webkit-text-stroke-color var(--transition-base);
-}
-
-.our-promise__card:hover .our-promise__watermark {
-  -webkit-text-stroke-color: rgba(230, 204, 165, 0.26);
-}
-
-.our-promise__card-top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 1.15rem;
-}
-
-/* Pure Gold Icon — No Clunky Box Border */
-.our-promise__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #f0d7b1;
-  filter: drop-shadow(0 0 12px rgba(230, 204, 165, 0.25));
-}
-
-.our-promise__num {
-  font-family: var(--font-display);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(230, 204, 165, 0.75);
+.our-promise__art-icon {
+  width: clamp(4.25rem, 9vw, 6rem);
+  height: clamp(4.25rem, 9vw, 6rem);
+  margin: -0.25rem 0 0.9rem -0.4rem;
 }
 
 /* Metallic Champagne-Gold Shimmer + Expanding Hairline Text Effect */

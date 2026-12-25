@@ -1,15 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
+import { useNavigate } from 'react-router';
 import { WEDDING_OCCASIONS } from '../../data/makeupData';
+import { usePlan } from '../../plan/planContext';
 import './BrandsBar.css';
 
-export default function BrandsBar({ onOpenBooking }) {
-  const occasionToService = {
-    bridal: 'bridal',
-    haldi: 'haldi',
-    sangeet: 'haldi-sangeet',
-    crew: 'wedding-crew',
-    family: 'party-family',
-  };
+export default function BrandsBar() {
+  const { bookService } = usePlan();
+  const navigate = useNavigate();
+
   return (
     <section className="brands-bar" aria-label="Wedding Occasions We Serve">
       {/* Artistic Botanical Floral Line-Art Across Section */}
@@ -72,9 +70,7 @@ export default function BrandsBar({ onOpenBooking }) {
               key={item.id}
               type="button"
               className="brands-bar__card"
-              onClick={() =>
-                onOpenBooking && onOpenBooking(occasionToService[item.id] || 'bridal')
-              }
+              onClick={() => (item.to ? navigate(item.to) : bookService(item.id))}
             >
               <div>
                 <span className="brands-bar__title">{item.title}</span>

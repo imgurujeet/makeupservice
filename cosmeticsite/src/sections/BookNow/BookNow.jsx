@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import RequestSent from '../../components/RequestSent/RequestSent';
 import { submitBookingRequest } from '../../services/bookingService';
 import './BookNow.css';
 
@@ -10,10 +11,11 @@ const INITIAL_FORM = {
   notes: '',
 };
 
-export default function BookNow() {
+export default function BookNow({ asPage = false }) {
+  const Heading = asPage ? 'h1' : 'h2';
   const [form, setForm] = useState(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [result, setResult] = useState(null);
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -32,14 +34,14 @@ export default function BookNow() {
 
     setSubmitting(true);
     try {
-      await submitBookingRequest({
+      const sent = await submitBookingRequest({
         enquiryType: 'General Enquiry',
         fullName: form.fullName.trim(),
         phoneOrEmail: form.phoneOrEmail.trim(),
         eventDateCity: form.eventDateCity.trim() || 'Patna',
         notes: form.notes.trim(),
       });
-      setSubmitted(true);
+      setResult(sent);
       setForm(INITIAL_FORM);
     } catch (err) {
       setError(err.message || 'Could not send your enquiry. Please try again.');
@@ -49,14 +51,14 @@ export default function BookNow() {
   };
 
   return (
-    <section id="book" className="section book-now" aria-labelledby="book-heading">
+    <section id="book" className={`section book-now ${asPage ? 'book-now--page' : ''}`} data-hides-bar aria-labelledby="book-heading">
       <div className="container book-now__grid">
         <div className="book-now__info">
           <span className="eyebrow">General Enquiry</span>
-          <h2 id="book-heading" className="display-title book-now__title">
+          <Heading id="book-heading" className="display-title book-now__title">
             Planning a wedding or{' '}
             <span className="book-now__title-accent">custom celebration?</span>
-          </h2>
+          </Heading>
           <p className="book-now__desc">
             Share your dates or questions for multi-day bridal combos, trial sessions,
             family makeup, or wedding reception &amp; hospitality crew across Patna.
@@ -85,24 +87,13 @@ export default function BookNow() {
         </div>
 
         <div className="book-now__card">
-          {submitted ? (
-            <div className="book-now__success" role="status">
-              <CheckCircle2 size={32} strokeWidth={1.5} className="book-now__success-icon" />
-              <h3 className="display-title book-now__success-title">
-                Enquiry received!
-              </h3>
-              <p className="book-now__success-text">
-                Thank you for writing to us. Our Patna team will get back to you within 24
-                hours.
-              </p>
-              <button
-                type="button"
-                className="book-now__reset"
-                onClick={() => setSubmitted(false)}
-              >
-                Send another enquiry
-              </button>
-            </div>
+          {result ? (
+            <RequestSent
+              result={result}
+              subject="your enquiry"
+              closeLabel="Write another enquiry"
+              onClose={() => setResult(null)}
+            />
           ) : (
             <form className="book-now__form" onSubmit={handleSubmit} noValidate>
               <div className="book-now__row">
@@ -111,6 +102,7 @@ export default function BookNow() {
                   <input
                     type="text"
                     name="fullName"
+                    autoComplete="name"
                     value={form.fullName}
                     onChange={handleChange}
                     placeholder="Ananya Sharma"
@@ -138,7 +130,7 @@ export default function BookNow() {
                   name="eventDateCity"
                   value={form.eventDateCity}
                   onChange={handleChange}
-                  placeholder="24 Nov 2026 · Boring Road, Patna"
+                  placeholder="24 Nov · Boring Road, Patna"
                 />
               </label>
 

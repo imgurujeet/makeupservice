@@ -1,0 +1,44 @@
+.request-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 0.75rem;
+  text-align: center;
+}
+
+.request-sent__art {
+  width: 11rem;
+  height: 11rem;
+}
+
+.request-sent__art--chat {
+  width: 7.5rem;
+  height: 7.5rem;
+}
+
+.request-sent__title {
+  margin-top: 0.75rem;
+  font-size: 1.65rem;
+}
+
+.request-sent__text {
+  margin: 0.6rem 0 1.4rem;
+  max-width: 24rem;
+  font-size: 0.95rem;
+  color: var(--ink-secondary);
+}
+
+.request-sent__close {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+  border: 0;
+  background: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.request-sent__close:hover {
+  color: var(--ink-primary);
+}

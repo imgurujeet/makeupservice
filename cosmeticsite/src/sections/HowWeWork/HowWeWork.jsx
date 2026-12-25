@@ -1,58 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
+import LottieArt from '../../components/LottieArt/LottieArt';
 import { PROCESS_STEPS } from '../../data/makeupData';
 import './HowWeWork.css';
 
-function StepLuxuryIcon({ id }) {
-  if (id === 'skin-prep') {
-    return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-        <path
-          d="M12 3.2C12 3.2 6.5 9.6 6.5 14a5.5 5.5 0 0 0 11 0c0-4.4-5.5-10.8-5.5-10.8Z"
-          stroke="currentColor"
-          strokeWidth="1.45"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M9.6 14.5a2.6 2.6 0 0 0 2.4 2.5"
-          stroke="currentColor"
-          strokeWidth="1.35"
-          strokeLinecap="round"
-        />
-      </svg>
-    );
-  }
-
-  if (id === 'soft-glam') {
-    return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-        <path
-          d="M5 19l8.5-8.5m0 0l2.2-5.2 3.1 3.1-5.3 2.1Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M17.5 14.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z"
-          fill="currentColor"
-        />
-      </svg>
-    );
-  }
-
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
-      <path
-        d="M12 3.5 19 8.5 12 20.5 5 8.5 12 3.5Z"
-        stroke="currentColor"
-        strokeWidth="1.45"
-        strokeLinejoin="round"
-      />
-      <path d="M5 8.5h14M12 3.5v17" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.65" />
-    </svg>
-  );
-}
+const STEP_ART = {
+  'skin-prep': 'drop',
+  'soft-glam': 'compact',
+  'long-wear': 'clock',
+};
 
 const STEP_WATERMARKS = {
   'skin-prep': 'PREP',
@@ -71,8 +27,10 @@ export default function HowWeWork() {
 
   // Scroll-driven in-place switching across the pinned runway (01 -> 02 -> 03)
   useEffect(() => {
+    // Only desktop pins the stage; phones switch steps by tap or swipe
+    const pinned = window.matchMedia('(min-width: 900px)');
     const onScroll = () => {
-      if (manualLockRef.current) return;
+      if (manualLockRef.current || !pinned.matches) return;
       const runway = runwayRef.current;
       if (!runway) return;
 
@@ -175,7 +133,11 @@ export default function HowWeWork() {
                           <span className="how-we-work__step-num">{step.index}</span>
                           <span className="how-we-work__step-title">{step.title}</span>
                           <span className="how-we-work__step-icon" aria-hidden="true">
-                            <StepLuxuryIcon id={step.id} />
+                            <LottieArt
+                              name={STEP_ART[step.id]}
+                              className="how-we-work__step-art"
+                              replayKey={isActive ? 1 : 0}
+                            />
                           </span>
                         </div>
 

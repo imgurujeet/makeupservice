@@ -1,3 +1,5 @@
+import { Link } from 'react-router';
+import { PAGES } from '../../data/pages';
 import './Footer.css';
 
 export default function Footer() {
@@ -6,22 +8,23 @@ export default function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand-col">
-            <a href="#" className="footer__brand" aria-label="The Bridal Diva Home">
+            <Link to="/" className="footer__brand" aria-label="The Bridal Diva Home">
               <span className="footer__mark" aria-hidden="true" />
               <span className="footer__wordmark">The Bridal Diva</span>
-            </a>
+            </Link>
             <p className="footer__tagline">
-              Bridal makeup &amp; wedding hospitality crew across Patna.
+              Bridal makeup, event staff &amp; entertainers across Patna.
             </p>
           </div>
 
           <div className="footer__col">
             <h3 className="footer__heading">Links</h3>
             <ul className="footer__list">
-              <li><a href="#services">Packages</a></li>
-              <li><a href="#process">How We Work</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="#book">Enquiry</a></li>
+              {PAGES.map((page) => (
+                <li key={page.path}>
+                  <Link to={page.path}>{page.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 

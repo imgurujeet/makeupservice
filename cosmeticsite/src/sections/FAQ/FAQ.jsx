@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
-import { FAQ_ITEMS } from '../../data/faqData';
+import { whatsappLink } from '../../utils/whatsapp';
 import './FAQ.css';
 
-export default function FAQ() {
+export default function FAQ({
+  items,
+  description = 'Clear answers on bridal trials, home visits, hygiene, and sweat-proof finishes across Patna.',
+}) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -16,16 +19,15 @@ export default function FAQ() {
             <span className="faq__title-accent">before booking.</span>
           </h2>
           <p className="faq__desc">
-            Clear answers on bridal trials, home visits, hygiene, and sweat-proof
-            finishes across Patna.
+            {description}
           </p>
-          <a href="#book" className="faq__nudge">
-            Still have a question? Ask us below
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="faq__nudge">
+            Still have a question? Ask on WhatsApp
           </a>
         </div>
 
         <div className="faq__list">
-          {FAQ_ITEMS.map((item, idx) => {
+          {items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const numLabel = String(idx + 1).padStart(2, '0');
 

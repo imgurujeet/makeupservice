@@ -1,0 +1,18 @@
+.not-found {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  min-height: 80svh;
+  padding: 6rem var(--gutter) 3rem;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+}
+
+.not-found p {
+  margin: 0;
+  color: var(--ink-secondary);
+}

@@ -38,3 +38,10 @@
 .wa-float__label {
   letter-spacing: 0.01em;
 }
+
+/* Phones use MobileActionBar instead */
+@media (max-width: 999px) {
+  .wa-float {
+    display: none;
+  }
+}

@@ -1,0 +1,59 @@
+.lineups__title {
+  max-width: 20ch;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  text-wrap: balance;
+}
+
+.lineups__lead {
+  margin: 0.8rem 0 1.5rem;
+  color: var(--ink-secondary);
+}
+
+.lineup {
+  display: grid;
+  gap: 1.1rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.lineup__title {
+  font-size: 1.5rem;
+}
+
+.lineup__text p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-secondary);
+}
+
+.lineup__team {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.lineup__art {
+  width: min(100%, 5.5rem);
+  aspect-ratio: 1;
+  margin: 0 auto 0.5rem;
+  padding: 0.55rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #5d2b38, #28151b);
+}
+
+@media (min-width: 900px) {
+  .lineup {
+    grid-template-columns: 15rem 1fr auto;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .lineup__team {
+    grid-template-columns: repeat(4, 7rem);
+  }
+}

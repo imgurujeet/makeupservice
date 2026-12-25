@@ -9,15 +9,16 @@ export const HERO_DATA = {
   headlineAccent: 'Crafted for Your Big Day.',
   subheadline:
     'Bespoke bridal makeup, soft party glam, and poised wedding hospitality—delivered to your home or venue anywhere in Patna.',
-  primaryCta: 'Book Your Date',
-  secondaryCta: 'View Packages',
-  videoUrl: '/videos/hero-bridal.mp4',
+  primaryCta: 'Plan my event',
+  secondaryCta: 'Ask on WhatsApp',
+  // Web-sized copy of hero-bridal.mp4, opening on the first clear bridal shot (12s)
+  videoUrl: '/videos/hero-bridal-web.mp4#t=12',
   posterImage: '/images/hero-bridal.jpg',
   imageAlt: 'Indian bride in gold saree with timeless bridal makeup',
   highlights: [
-    { label: 'Service Area', value: 'All Patna' },
-    { label: 'Finish', value: 'Skin-First' },
-    { label: 'Occasions', value: 'Bridal & Crew' },
+    'Bridal from ₹24,999',
+    'Hair, lashes & draping included',
+    'We come to you, anywhere in Patna',
   ],
 };
 
@@ -27,8 +28,8 @@ export const BRIDAL_SHOWCASE = {
   description:
     'Designed for Indian wedding lighting—from bright morning Haldi courtyards to warm mandap flames. Every layer breathes with your skin while holding its glow all night.',
   cta: 'Reserve Bridal Trial',
-  bgImage: '/images/hero-bg.png',
-  modelImage: '/images/hero-model.png',
+  bgImage: '/images/hero-bg.webp',
+  modelImage: '/images/hero-model.webp',
   imageAlt: 'Indian bride in gold saree with couture bridal makeup',
 };
 
@@ -40,11 +41,11 @@ export const WHATSAPP_CONFIG = {
 };
 
 export const WEDDING_OCCASIONS = [
-  { id: 'bridal', title: 'Bridal Pheras', note: 'HD & Airbrush', href: '#services' },
-  { id: 'haldi', title: 'Haldi & Mehendi', note: 'Dewy Floral Glow', href: '#services' },
-  { id: 'sangeet', title: 'Sangeet Night', note: 'Evening Glam', href: '#services' },
-  { id: 'crew', title: 'Reception Crew', note: 'Welcome Girls & Staff', href: '#services' },
-  { id: 'family', title: 'Family & Guests', note: 'Home & Hotel Visits', href: '#services' },
+  { id: 'bridal', title: 'Bridal Pheras', note: 'HD & Airbrush' },
+  { id: 'haldi', title: 'Haldi & Mehendi', note: 'Dewy Floral Glow' },
+  { id: 'haldi-sangeet', title: 'Sangeet Night', note: 'Evening Glam' },
+  { id: 'party-family', title: 'Family & Guests', note: 'Home & Hotel Visits' },
+  { id: 'events', title: 'Staff & Entertainers', note: 'Welcome Girls to Dhol', to: '/events' },
 ];
 
 export const PROCESS_STEPS = [
@@ -137,6 +138,7 @@ export const PROMISE_ITEMS = [
 export const SERVICES_LIST = [
   {
     id: 'bridal',
+    startingPrice: 24999,
     tag: 'Signature Bridal · Starting ₹24,999',
     title: 'Bridal & Groom Makeup',
     description:
@@ -152,6 +154,7 @@ export const SERVICES_LIST = [
   },
   {
     id: 'haldi',
+    startingPrice: 12999,
     tag: 'Morning Ritual · Starting ₹12,999',
     title: 'Haldi Ceremony Glow',
     description:
@@ -167,6 +170,7 @@ export const SERVICES_LIST = [
   },
   {
     id: 'haldi-sangeet',
+    startingPrice: 14999,
     tag: 'Pre-Wedding · Starting ₹14,999',
     title: 'Mehendi & Sangeet Glam',
     description:
@@ -181,6 +185,7 @@ export const SERVICES_LIST = [
   },
   {
     id: 'party-family',
+    startingPrice: 6999,
     tag: 'Home Visit · Starting ₹6,999',
     title: 'Party & Family Makeup',
     description:
@@ -192,20 +197,5 @@ export const SERVICES_LIST = [
     ],
     image: '/images/family-makeup.jpg',
     imageAlt: 'Indian bride with parents and family in traditional wedding attire',
-  },
-  {
-    id: 'wedding-crew',
-    tag: 'Wedding Crew · Custom Team',
-    title: 'Reception Girls & Service Staff',
-    description:
-      'Complete your wedding hospitality with poised reception welcome girls and uniformed male & female waiters for VIP guest care and dining.',
-    capabilities: [
-      'Warm, uniformed reception girls for guest welcome',
-      'Trained male & female waiters for VIP table service',
-      'Attire coordinated with your wedding theme',
-    ],
-    image:
-      'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85',
-    imageAlt: 'Luxury wedding reception table and hospitality setup',
   },
 ];

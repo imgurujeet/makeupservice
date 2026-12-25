@@ -1,0 +1,139 @@
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(100svh, 58rem);
+  padding-top: 7.5rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, #6b2c3c 0%, #35171f 42%, #170d11 78%);
+  color: var(--ink-on-dark);
+}
+
+.stage__beams {
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(from 158deg at 22% -8%, transparent 0deg, rgba(255, 226, 176, 0.2) 9deg, transparent 20deg),
+    conic-gradient(from 182deg at 78% -8%, transparent 0deg, rgba(255, 226, 176, 0.2) 11deg, transparent 20deg);
+}
+
+.stage__copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+.stage__title {
+  max-width: 17ch;
+  margin-inline: auto;
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  text-wrap: balance;
+}
+
+.stage__lead {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: rgba(250, 249, 246, 0.88);
+  text-wrap: balance;
+}
+
+.stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1.6rem;
+}
+
+/* The cast stands on the stage floor, tallest in the middle */
+.stage__cast {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: 2rem;
+  padding-bottom: 1.5rem;
+}
+
+.stage__cast::before {
+  content: '';
+  position: absolute;
+  inset: auto -10% 0;
+  height: 32%;
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  background: linear-gradient(180deg, #8a3b4c, #4a1f2b);
+}
+
+.stage__performer {
+  position: relative;
+  width: clamp(5.5rem, calc(17vw - var(--i) * 1.6vw), 15rem);
+  aspect-ratio: 1;
+  animation: performerIn 800ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  animation-delay: calc(650ms + var(--i) * 130ms);
+}
+
+.stage__performer .lottie-art {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes performerIn {
+  from {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+
+.stage__curtain {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  width: 52%;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 30%),
+    repeating-linear-gradient(90deg, #6d1f31 0, #a33a50 1.6rem, #7d2639 2.6rem, #5a1828 3.6rem);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  transform: scaleX(0.13);
+  transform-origin: left;
+  animation: curtainOpen 1500ms cubic-bezier(0.7, 0, 0.2, 1) 150ms backwards;
+  pointer-events: none;
+}
+
+.stage__curtain--right {
+  inset: 0 0 0 auto;
+  transform-origin: right;
+}
+
+@keyframes curtainOpen {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+/* Phones: three performers, large enough to enjoy */
+@media (max-width: 699px) {
+  .stage__curtain {
+    transform: scaleX(0.04);
+  }
+
+  .stage__performer {
+    width: 34%;
+  }
+
+  .stage__performer:nth-child(3) {
+    width: 40%;
+    margin-inline: -4%;
+    z-index: 1;
+  }
+
+  .stage__performer:nth-child(1),
+  .stage__performer:nth-child(5) {
+    display: none;
+  }
+
+  .stage__actions .btn {
+    flex: 1 1 100%;
+  }
+}

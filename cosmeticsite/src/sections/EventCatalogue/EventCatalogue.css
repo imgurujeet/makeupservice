@@ -1,0 +1,118 @@
+.catalogue {
+  background-color: #170d11;
+  color: var(--ink-on-dark);
+}
+
+.catalogue__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.catalogue__title {
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+}
+
+.catalogue__lead {
+  margin: 0.6rem 0 0;
+  color: #c9bdb9;
+}
+
+.catalogue__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.catalogue__filter {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid rgba(250, 249, 246, 0.24);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.catalogue__filter:hover {
+  border-color: #e6cca5;
+}
+
+.catalogue__filter--on {
+  border-color: #e6cca5;
+  background-color: #e6cca5;
+  color: var(--bg-obsidian);
+}
+
+.catalogue__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.performer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.85rem 1.1rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 50% 22%, #5d2b38 0%, #321a21 58%, #28151b 100%);
+  text-align: center;
+  transition: border-color var(--transition-base);
+  animation: fadeUp 520ms var(--ease-luxury) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+.performer--on {
+  border-color: #e6cca5;
+}
+
+.performer__art {
+  width: min(100%, 9.5rem);
+  aspect-ratio: 1;
+  transition: transform var(--transition-base);
+}
+
+.performer:hover .performer__art {
+  transform: translateY(-6px) scale(1.05);
+}
+
+.performer__title {
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.performer__text {
+  flex: 1;
+  margin: 0.4rem 0 1rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #d8cdc9;
+}
+
+@media (min-width: 720px) {
+  .catalogue__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .performer {
+    padding: 1.4rem 1.25rem 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .catalogue__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,35 @@
+.closing {
+  padding-block: clamp(2.75rem, 6vw, 4.5rem);
+  background-color: #ead3ad;
+}
+
+.closing__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.closing__title {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  text-wrap: balance;
+}
+
+.closing__text {
+  margin: 0.6rem 0 0;
+  color: #43392b;
+}
+
+.closing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+@media (max-width: 479px) {
+  .closing__actions,
+  .closing__actions .btn {
+    width: 100%;
+  }
+}

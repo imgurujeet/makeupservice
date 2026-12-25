@@ -1,85 +1,53 @@
-import { useEffect, useState } from 'react';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
 import Navbar from './components/Navbar/Navbar';
 import Footer from './components/Footer/Footer';
+import MobileActionBar from './components/MobileActionBar/MobileActionBar';
+import PageManager from './components/PageManager/PageManager';
+import PlanDrawer from './components/PlanDrawer/PlanDrawer';
 import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
-import BookingModal from './components/BookingModal/BookingModal';
-import Hero from './sections/Hero/Hero';
-import BrandsBar from './sections/BrandsBar/BrandsBar';
-import BridalShowcase from './sections/BridalShowcase/BridalShowcase';
-import HowWeWork from './sections/HowWeWork/HowWeWork';
-import OurPromise from './sections/OurPromise/OurPromise';
-import Services from './sections/Services/Services';
-import FAQ from './sections/FAQ/FAQ';
-import BookNow from './sections/BookNow/BookNow';
+import HomePage from './pages/HomePage';
+import MakeupPage from './pages/MakeupPage';
+import EventsPage from './pages/EventsPage';
+import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
+import PlanProvider from './plan/PlanProvider';
 
-const ACTIVE_TAB_TITLES = [
-  'The Bridal Diva — Bridal Artistry, Patna',
-  'The Bridal Diva · Calm Bridal Luxury',
-  'The Bridal Diva · Timeless Skin & Glow',
-  'The Bridal Diva · Bridal & Wedding Crew',
-];
-
-const AWAY_TAB_TITLES = [
-  'The Bridal Diva — Where Brides Glow',
-  'The Bridal Diva · Crafted for Patna Weddings',
-];
-
-export default function App() {
-  const [modalServiceId, setModalServiceId] = useState(null);
-
-  useEffect(() => {
-    let idx = 0;
-
-    const applyTitle = () => {
-      const list = document.hidden ? AWAY_TAB_TITLES : ACTIVE_TAB_TITLES;
-      document.title = list[idx % list.length];
-    };
-
-    const handleVisibility = () => {
-      idx = 0;
-      applyTitle();
-    };
-
-    applyTitle();
-    const timer = window.setInterval(() => {
-      idx += 1;
-      applyTitle();
-    }, 3600);
-
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, []);
-
-  const openBooking = (serviceId = 'bridal') => {
-    setModalServiceId(serviceId);
-  };
+function Site() {
+  // Hosts may serve /events/index.html as "/events/"
+  const page = useLocation().pathname.replace(/(.)\/$/, '$1');
 
   return (
     <>
-      <a href="#main-content" className="sr-only">
-        Skip to main content
-      </a>
-      <Navbar onOpenBooking={openBooking} />
-      <main id="main-content">
-        <Hero onOpenBooking={openBooking} />
-        <BrandsBar onOpenBooking={openBooking} />
-        <BridalShowcase onOpenBooking={openBooking} />
-        <HowWeWork />
-        <OurPromise />
-        <Services onSelectService={openBooking} />
-        <FAQ />
-        <BookNow />
-      </main>
-      <Footer />
-      <WhatsAppButton />
-      <BookingModal
-        serviceId={modalServiceId}
-        onChangeService={setModalServiceId}
-        onClose={() => setModalServiceId(null)}
-      />
+      <div id="site">
+        <a href="#main-content" className="sr-only">
+          Skip to main content
+        </a>
+        <Navbar solid={!['/', '/bridal-makeup', '/events'].includes(page)} />
+        <main id="main-content" key={page} className="page-enter">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/bridal-makeup" element={<MakeupPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+        <Footer />
+        <WhatsAppButton />
+        <MobileActionBar key={`bar-${page}`} />
+      </div>
+      <PlanDrawer />
+      <PageManager page={page} />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <PlanProvider>
+        <Site />
+      </PlanProvider>
+    </BrowserRouter>
   );
 }
